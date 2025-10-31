@@ -1,0 +1,16 @@
+# server.py
+import asyncio
+import websockets
+
+async def echo(websocket):
+    async for message in websocket:
+        print(f"收到訊息：{message}")
+        await websocket.send(f"你說了：{message}")
+
+async def main():
+    async with websockets.serve(echo, "localhost", 8765):
+        print("✅ WebSocket 伺服器已啟動：ws://localhost:8765")
+        await asyncio.Future()  # 永遠不結束
+
+if __name__ == "__main__":
+    asyncio.run(main())
